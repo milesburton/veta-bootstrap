@@ -41,8 +41,8 @@ Then:
    `DOCS_REPO_URL`, and `docsBase` (must match your repo name for GitHub
    Pages project sites, e.g. `/your-repo-name`, or every base-relative
    asset 404s once deployed even though the build succeeds locally).
-3. Set the `BOT_PAT` repo secret if you want `trusted-automerge.yml` to
-   work (see "CI workflows" below); delete the workflow if you don't.
+3. Edit the trusted logins in `trusted-automerge.yml` (see "CI workflows"
+   below); delete the workflow if you don't want auto-merge.
 4. `pages.yml` only deploys if the repo is public or you have GitHub
    Enterprise with Pages enabled for private repos; delete it otherwise.
 5. Delete any pre-commit checks in `.husky/pre-commit` that don't apply yet
@@ -63,13 +63,12 @@ Then:
   Pages for private repos) and Pages enabled in repo settings.
 - **`gitleaks.yml`**, secret scan on every push/PR plus a weekly cron.
   Works as-is, no secrets required.
-- **`trusted-automerge.yml`**, auto-approves and auto-merges PRs once
-  required checks pass. Requires a `BOT_PAT` repo secret: a personal
-  access token with repo scope, ideally from a bot/service account.
-  Without it, the auto-merge step fails (auto-approve still works using
-  the default `GITHUB_TOKEN`). This is what lets automation-authored PRs
-  (like release-please's) trigger downstream workflows, since actions
-  taken with the default `GITHUB_TOKEN` don't raise workflow events.
+- **`trusted-automerge.yml`**, approves and merges PRs from the owner and
+  Dependabot once every other check on the commit has passed. No secrets
+  required. If the branch requires a review, turn on "Allow GitHub Actions
+  to create and approve pull requests" in the repo's Actions settings.
+  Merges use the default `GITHUB_TOKEN`, which doesn't trigger `push`
+  workflows, so run `pages.yml` by hand after an auto-merged docs change.
 
 ## Design philosophy
 
