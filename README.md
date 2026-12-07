@@ -68,7 +68,8 @@ Then:
   required. If the branch requires a review, turn on "Allow GitHub Actions
   to create and approve pull requests" in the repo's Actions settings.
   Merges use the default `GITHUB_TOKEN`, which doesn't trigger `push`
-  workflows, so run `pages.yml` by hand after an auto-merged docs change.
+  workflows, so it then starts the workflows listed in
+  `DEPLOY_WORKFLOWS`. Each one needs a `workflow_dispatch` trigger.
 
 ## Design philosophy
 
